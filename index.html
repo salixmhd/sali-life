@@ -134,15 +134,13 @@ function defSettings(){return{name:'',appName:'Sali Life',cur:'₹',
   invest:[{id:'stk',name:'Stock market'},{id:'sip',name:'SIP / mutual funds'},{id:'gld',name:'Gold'},{id:'oiv',name:'Other investments'}]}}}
 function defPlan(){return{
  events:bucketEvents(),
- pols:[{id:'p1',person:'Self',type:'Term life',name:'Term life plan',insurer:'Example insurer',cover:5000000,premium:12000,freq:'year',due:NOWY+'-03-15',count:true,notes:'',sample:1},{id:'p2',person:'Family',type:'Family health floater',name:'Family health plan',insurer:'Example insurer',cover:1000000,premium:18000,freq:'year',due:NOWY+'-09-01',count:true,notes:'',sample:1}],
+ pols:[],
  ideas:[{id:'a1',text:'Example idea: add a monthly client retainer plan',done:false,sample:1}],
  dues:[],
- nw:{assets:[{id:'n1',name:'Savings account',amt:120000,sample:1}],liab:[]},
- rec:[{id:'r1',name:'Health insurance',kind:'Insurance',type:'expense',cat:'ins',amt:1500,day:5,start:addMonths(CURYM,-3),months:0,sample:1},
-      {id:'r2',name:'Phone EMI',kind:'EMI / loan',type:'expense',cat:'emi',amt:4200,day:10,start:addMonths(CURYM,-2),months:10,sample:1},
-      {id:'r3',name:'Monthly SIP',kind:'SIP / investment',type:'invest',cat:'sip',amt:3000,day:1,start:addMonths(CURYM,-1),months:0,sample:1}]}}
+ nw:{assets:[],liab:[]},
+ rec:[]}}
 function sampleTx(){var d=NOW.getDate(),m=function(n){return CURYM+'-'+pad(Math.max(1,d-n))};
- return[{id:'x1',date:CURYM+'-01',type:'income',cat:'biz',amt:60000,note:'Client payments',sample:1},{id:'x2',date:m(3),type:'expense',cat:'food',amt:450,note:'Lunch',sample:1},{id:'x3',date:m(2),type:'expense',cat:'travel',amt:900,note:'Fuel',sample:1},{id:'x4',date:m(1),type:'expense',cat:'home',amt:2300,note:'Groceries',sample:1}]}
+ return[]}
 function ensureSeed(){if(lsGet('settings'))return;
  var s=defSettings(),p=defPlan();docs.settings=s;lsSet('settings',s);docs.plan=p;lsSet('plan',p);var t={list:sampleTx()};docs['t-'+CURYM]=t;lsSet('t-'+CURYM,t)}
 var S=function(){return doc('settings',defSettings)},P=function(){return doc('plan',defPlan)};
